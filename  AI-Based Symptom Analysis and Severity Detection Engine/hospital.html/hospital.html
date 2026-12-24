@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Information - Care Connect AI</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .hospital-section {
+            padding: 45px 8%;
+            text-align: center;
+        }
+
+        .hospital-section h1 {
+            color: #075b9b;
+            margin-bottom: 15px;
+        }
+
+        .hospital-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .hospital-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: left;
+            box-shadow: 0 3px 12px #dce5ee;
+        }
+
+        .hospital-card h3 {
+            color: #0877c9;
+            margin-bottom: 15px;
+        }
+
+        .hospital-card p {
+            line-height: 1.8;
+        }
+
+        .hospital-card a {
+            display: inline-block;
+            margin-top: 15px;
+            color: #0877c9;
+            font-weight: bold;
+        }
+
+        @media(max-width: 650px) {
+            .hospital-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <span class="logo-icon">✚</span>
+        Care Connect AI
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+    </nav>
+</header>
+
+<section class="hospital-section">
+
+    <h1>Hospital Information</h1>
+
+    <p>
+        Explore healthcare facilities and
+        available medical departments.
+    </p>
+
+    <div class="hospital-grid">
+
+        <div class="hospital-card">
+            <h3>City General Hospital</h3>
+            <p><b>Department:</b> General Medicine</p>
+            <p><b>Address:</b> Demo address, City</p>
+            <p><b>Contact:</b> Not provided</p>
+            <a href="appointment.html">Request Appointment</a>
+        </div>
+
+        <div class="hospital-card">
+            <h3>Sunrise Heart Centre</h3>
+            <p><b>Department:</b> Cardiology</p>
+            <p><b>Address:</b> Demo address, City</p>
+            <p><b>Contact:</b> Not provided</p>
+            <a href="appointment.html">Request Appointment</a>
+        </div>
+
+        <div class="hospital-card">
+            <h3>Healthy Skin Clinic</h3>
+            <p><b>Department:</b> Dermatology</p>
+            <p><b>Address:</b> Demo address, City</p>
+            <p><b>Contact:</b> Not provided</p>
+            <a href="appointment.html">Request Appointment</a>
+        </div>
+
+        <div class="hospital-card">
+            <h3>Smile Dental Care</h3>
+            <p><b>Department:</b> Dentistry</p>
+            <p><b>Address:</b> Demo address, City</p>
+            <p><b>Contact:</b> Not provided</p>
+            <a href="appointment.html">Request Appointment</a>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <h3>Care Connect AI</h3>
+    <p>Smart Healthcare Assistance Platform</p>
+    <p>© 2026 Care Connect AI</p>
+</footer>
+
+</body>
+</html>
