@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Registration - Care Connect AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <span class="logo-icon">✚</span>
+        Care Connect AI
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+    </nav>
+</header>
+
+<div class="login-container">
+
+    <h2>Patient Registration</h2>
+
+    <form id="registerForm">
+
+        <label>Full Name</label>
+        <input type="text" id="name"
+               placeholder="Enter your name" required>
+
+        <label>Email Address</label>
+        <input type="email" id="regEmail"
+               placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <input type="password" id="regPassword"
+               placeholder="Create a password"
+               minlength="8" required>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <p>
+        Already registered?
+        <a href="login.html">Login here</a>
+    </p>
+
+</div>
+
+<script>
+document.getElementById("registerForm")
+.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    alert("Registration form is working! AWS Cognito will be connected next.");
+});
+</script>
+
+</body>
+</html>
