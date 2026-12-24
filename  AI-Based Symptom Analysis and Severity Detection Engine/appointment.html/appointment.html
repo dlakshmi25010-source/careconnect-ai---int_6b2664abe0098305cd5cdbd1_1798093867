@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Appointment - Care Connect AI</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .appointment-container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px #dce5ee;
+        }
+
+        .appointment-container h2 {
+            text-align: center;
+            color: #0877c9;
+            margin-bottom: 25px;
+        }
+
+        .appointment-container label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .appointment-container input,
+        .appointment-container select,
+        .appointment-container textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        .appointment-container button {
+            width: 100%;
+            margin-top: 22px;
+        }
+
+        #result {
+            margin-top: 20px;
+            text-align: center;
+            color: #0877c9;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <span class="logo-icon">✚</span>
+        Care Connect AI
+    </div>
+
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html">Home</a>
+    </nav>
+</header>
+
+<div class="appointment-container">
+
+    <h2>Book Doctor Appointment</h2>
+
+    <form id="appointmentForm">
+
+        <label>Patient Name</label>
+        <input type="text" id="patientName"
+               placeholder="Enter your name" required>
+
+        <label>Email Address</label>
+        <input type="email" id="patientEmail"
+               placeholder="Enter your email" required>
+
+        <label>Select Doctor</label>
+        <select id="doctor" required>
+            <option value="">Choose a doctor</option>
+            <option>General Physician</option>
+            <option>Cardiologist</option>
+            <option>Dermatologist</option>
+            <option>Dentist</option>
+            <option>Ophthalmologist</option>
+        </select>
+
+        <label>Appointment Date</label>
+        <input type="date" id="date" required>
+
+        <label>Preferred Time</label>
+        <select id="time" required>
+            <option value="">Choose time</option>
+            <option>09:00 AM</option>
+            <option>10:00 AM</option>
+            <option>11:00 AM</option>
+            <option>02:00 PM</option>
+            <option>03:00 PM</option>
+            <option>04:00 PM</option>
+        </select>
+
+        <label>Reason for Appointment</label>
+        <textarea id="reason"
+            rows="3"
+            placeholder="Enter a brief reason"
+            required></textarea>
+
+        <button type="submit">
+            Submit Appointment Request
+        </button>
+
+    </form>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+const dateInput = document.getElementById("date");
+
+const today = new Date();
+const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+dateInput.min = localToday;
+
+document.getElementById("appointmentForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const appointment = {
+        name: document.getElementById("patientName").value,
+        email: document.getElementById("patientEmail").value,
+        doctor: document.getElementById("doctor").value,
+        date: dateInput.value,
+        time: document.getElementById("time").value
+    };
+
+    document.getElementById("result").innerHTML =
+        "<h3>Appointment Request Submitted!</h3>" +
+        "<p>Patient: " + appointment.name + "</p>" +
+        "<p>Doctor: " + appointment.doctor + "</p>" +
+        "<p>Date: " + appointment.date + "</p>" +
+        "<p>Time: " + appointment.time + "</p>" +
+        "<p>Status: Demo request – not yet confirmed.</p>";
+
+    document.getElementById("appointmentForm").reset();
+
+});
+
+</script>
+<script src="script.js"></script>
+</body>
+</html>
